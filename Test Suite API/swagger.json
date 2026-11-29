@@ -51,7 +51,7 @@
       "patch": {
         "tags": ["Test Suite"],
         "summary": "Bulk update Test Suite Status and Custom Fields",
-        "description": "Updates the status and custom fields of one or more Test Suites.\n\n#### Request fields\n\n| Field&nbsp;&nbsp;&nbsp;&nbsp; | Description |\n| --- | --- |\n| `testSuiteIds`&nbsp;&nbsp;&nbsp;&nbsp; | IDs of the Test Suites to update. |\n| `status`&nbsp;&nbsp;&nbsp;&nbsp; | Status to set on each Test Suite. |\n| `customFields`&nbsp;&nbsp;&nbsp;&nbsp; | Custom fields to set on each Test Suite. Refer to the Custom fields section below. |\n\n`testSuiteIds` is required. At least one of `status` or `customFields` is also required. Requests that do not meet these conditions fail with an error.\n\n#### Custom fields\n\n| Field&nbsp;&nbsp;&nbsp;&nbsp; | Description |\n| --- | --- |\n| `entries`&nbsp;&nbsp;&nbsp;&nbsp; | Custom fields to set, as pairs of name and value. Refer to the Custom field rules section below for the format of each value. |\n| `updateType`&nbsp;&nbsp;&nbsp;&nbsp; | Update type for a multi-select custom field. `APPEND` keeps the existing options and adds the new ones. `OVERRIDE` replaces all existing options with the new ones. |\n\n`updateType` applies to custom fields of the Multi-select type only. It is required when a request updates a Multi-select custom field. It is not allowed when none of the custom fields in the request are of the Multi-select type.\n\n#### Custom field rules\n\n* Custom field names are case-insensitive.\n* A custom field that does not exist in the project causes the request to fail with an error.\n* A custom field with an empty value is ignored and keeps its current value.\n\n| Field type | Value format |\n| --- | --- |\n| Text, Text area | Plain text of up to 4096 characters. |\n| Date | Date in `MM/dd/yyyy` format, for example `12/31/2026`. |\n| Boolean | `True` or `False`. The values `1` and `0` are also accepted. |\n| User list | Email address of a user that exists in the project. |\n| Single select | An option that exists for the field. |\n| Multi-select | Option names separated by commas, for example `chrome,firefox`. To include a comma in an option name, write it as `\\\\,`. For example, `chrome\\\\,browser` selects the single option `chrome,browser`. |",
+        "description": "Updates the status and custom fields of one or more Test Suites.\n\n#### Request fields\n\n| Field&nbsp;&nbsp;&nbsp;&nbsp; | Description |\n| --- | --- |\n| `testSuiteIds`&nbsp;&nbsp;&nbsp;&nbsp; | IDs of the Test Suites to update. |\n| `status`&nbsp;&nbsp;&nbsp;&nbsp; | Status to set on each Test Suite. |\n| `customFields`&nbsp;&nbsp;&nbsp;&nbsp; | Custom fields to set on each Test Suite. Refer to the Custom fields section below. |\n\n`testSuiteIds` is required. At least one of `status` or `customFields` is also required. Requests that do not meet these conditions fail with an error.\n\n#### Custom fields\n\n| Field&nbsp;&nbsp;&nbsp;&nbsp; | Description |\n| --- | --- |\n| `entries`&nbsp;&nbsp;&nbsp;&nbsp; | Custom fields to set, as pairs of name and value. Refer to the Custom field rules section below for the format of each value. |\n| `updateType`&nbsp;&nbsp;&nbsp;&nbsp; | Update type for a multi-select custom field. `APPEND` keeps the existing options and adds the new ones. `OVERRIDE` replaces all existing options with the new ones. |\n\n`updateType` applies to custom fields of the Multi-select type only. It is required when a request updates a Multi-select custom field. It is not allowed when none of the custom fields in the request are of the Multi-select type.\n\n#### Custom field rules\n\n- Custom field names are case-insensitive.\n- A custom field that does not exist in the project causes the request to fail with an error.\n- A custom field with an empty value is ignored and keeps its current value.\n\n| Field type | Value format |\n| --- | --- |\n| Text, Text area | Plain text of up to 4096 characters. |\n| Date | Date in `MM/dd/yyyy` format, for example `12/31/2026`. |\n| Boolean | `True` or `False`. The values `1` and `0` are also accepted. |\n| User list | Email address of a user that exists in the project. |\n| Single select | An option that exists for the field. |\n| Multi-select | Option names separated by commas, for example `chrome,firefox`. To include a comma in an option name, write it as `\\\\,` in the JSON body. For example, `chrome\\\\,browser` selects the single option `chrome,browser`. |",
         "operationId": "updateTestSuites",
         "parameters": [
           {
@@ -110,31 +110,97 @@
                       }
                     }
                   }
-                },
-                "example": [
-                  {
-                    "testSuiteIds": [301, 302],
-                    "status": "In Progress",
-                    "customFields": {
-                      "entries": {
-                        "Summary": "Login flow validated",
-                        "Release Date": "12/31/2026",
-                        "Automated": "True",
-                        "Reviewer": "john.doe@company.com",
-                        "Priority": "High"
+                }
+              },
+              "examples": {
+                "updateAll": {
+                  "summary": "Update status and custom fields",
+                  "value": [
+                    {
+                      "testSuiteIds": [301, 302],
+                      "status": "In Progress",
+                      "customFields": {
+                        "entries": {
+                          "Summary": "Login flow validated",
+                          "Release Date": "12/31/2026",
+                          "Automated": "True",
+                          "Reviewer": "john.doe@company.com",
+                          "Priority": "High"
+                        }
                       }
                     }
-                  },
-                  {
-                    "testSuiteIds": [310],
-                    "customFields": {
-                      "entries": {
-                        "Browser": "chrome,firefox"
-                      },
-                      "updateType": "OVERRIDE"
+                  ]
+                },
+                "updateStatus": {
+                  "summary": "Update status",
+                  "value": [
+                    {
+                      "testSuiteIds": [301, 302],
+                      "status": "In Progress"
                     }
-                  }
-                ]
+                  ]
+                },
+                "customFields": {
+                  "summary": "Update custom fields",
+                  "value": [
+                    {
+                      "testSuiteIds": [301, 302],
+                      "customFields": {
+                        "entries": {
+                          "Summary": "Login flow validated",
+                          "Release Date": "12/31/2026",
+                          "Automated": "True",
+                          "Reviewer": "john.doe@company.com",
+                          "Priority": "High"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "customFieldsMixed": {
+                  "summary": "Update custom fields of different types, including a multi-select field",
+                  "value": [
+                    {
+                      "testSuiteIds": [301, 302],
+                      "customFields": {
+                        "entries": {
+                          "Priority": "High",
+                          "Release Date": "12/31/2026",
+                          "Browser": "chrome,firefox"
+                        },
+                        "updateType": "APPEND"
+                      }
+                    }
+                  ]
+                },
+                "multiSelectAppend": {
+                  "summary": "Update a multi-select custom field: append",
+                  "value": [
+                    {
+                      "testSuiteIds": [301, 302],
+                      "customFields": {
+                        "entries": {
+                          "Browser": "chrome,firefox"
+                        },
+                        "updateType": "APPEND"
+                      }
+                    }
+                  ]
+                },
+                "multiSelectOverride": {
+                  "summary": "Update a multi-select custom field: override",
+                  "value": [
+                    {
+                      "testSuiteIds": [301, 302],
+                      "customFields": {
+                        "entries": {
+                          "Browser": "chrome,firefox"
+                        },
+                        "updateType": "OVERRIDE"
+                      }
+                    }
+                  ]
+                }
               }
             }
           }
