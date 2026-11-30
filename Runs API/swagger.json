@@ -3561,6 +3561,45 @@
                       ]
                     }
                   }
+                },
+                "scenarioRuns": {
+                  "summary": "Runs of a Scenario within a date range",
+                  "value": {
+                    "scenarioIds": [4343],
+                    "filter": {
+                      "fromDate": "2026-11-01",
+                      "toDate": "2026-11-20"
+                    }
+                  }
+                },
+                "testSuiteRuns": {
+                  "summary": "Runs of a Test Suite within a date range",
+                  "value": {
+                    "testSuiteIds": [11],
+                    "filter": {
+                      "fromDate": "2026-11-01",
+                      "toDate": "2026-11-20"
+                    }
+                  }
+                },
+                "allRuns": {
+                  "summary": "All runs of the project within a date range",
+                  "value": {
+                    "filter": {
+                      "fromDate": "2026-11-01",
+                      "toDate": "2026-11-20"
+                    }
+                  }
+                },
+                "byStatus": {
+                  "summary": "Runs filtered by status",
+                  "value": {
+                    "filter": {
+                      "fromDate": "2026-11-01",
+                      "toDate": "2026-11-20",
+                      "status": ["COMPLETED", "ABORTED"]
+                    }
+                  }
                 }
               }
             }
